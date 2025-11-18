@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DG 百家樂 AI 分析器</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        .upload-area {
+            border: 2px dashed #555;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        img {
+            max-width: 90%;
+            border: 2px solid #666;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .result {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>DG 百家樂 AI 分析</h1>
+
+    <div class="upload-area">
+        <p>請上傳 DG 百家樂截圖（包含大路）</p>
+        <input type="file" id="imgInput" accept="image/*">
+    </div>
+
+    <img id="preview" style="display:none;"/>
+
+    <div id="analyzeResult" class="result" style="display:none;">
+        <h3>📊 AI 分析結果</h3>
+        <p id="bankerRate">莊勝率：--%</p>
+        <p id="playerRate">閒勝率：--%</p>
+        <p id="suggest">建議：--</p>
+    </div>
+
+<script>
+    // 顯示上傳圖片
+    document.getElementById("imgInput").addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const imgURL = URL.createObjectURL(file);
+        const preview = document.getElementById("preview");
+        preview.src = imgURL;
+        preview.style.display = "block";
+
+        // 模擬 AI 分析（之後會改成真正分析）
+        analyzeFake();
+    });
+
+    // 假分析（你要時我幫你換成真正 DG 牌路分析 AI）
+    function analyzeFake() {
+        document.getElementById("analyzeResult").style.display = "block";
+
+        // 先用假資料，確認版面正常
+        document.getElementById("bankerRate").innerText = "莊勝率：53%";
+        document.getElementById("playerRate").innerText = "閒勝率：47%";
+        document.getElementById("suggest").innerText = "建議：保守";
+    }
+</script>
+
+</body>
+</html>
